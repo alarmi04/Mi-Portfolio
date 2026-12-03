@@ -3,31 +3,33 @@ import ExperienciaItem from "./ExperienciaItem.astro"
 
 const EXPERIENCIA = [
     {
-        fecha: "2025 - Presente",
-        titulo: "Curso de IA en la Universidad Oberta de Catalunya",
+        fecha: "2025 - 2026",
+        titulo: "Grado Superior de Desarrollo de Aplicaciones Web",
+        centro: "IES Serra Perenxisa",
+    },
+    {
+        fecha: "2025 - 2026",
+        titulo: "Curso de iniciación a la Inteligencia Artificial",
         centro: "Universidad Oberta de Catalunya",
     },
     {
-        fecha: "2022 - 2025",
+        fecha: "2022 - 2024",
         titulo: "Grado Superior de Desarrollo de Aplicaciones Multiplataforma",
         centro: "Florida Universitaria",
     },
     {
         fecha: "2020 - 2022",
-        titulo: "Grado medio de Técnico de Sistemas Microinformáticos",
+        titulo: "Grado Medio de Técnico en Sistemas Microinformáticos y Redes",
         centro: "Florida Universitaria",
     },
 ]
 ---
 
 
-<ol class="relative border-s border-gray-200 dark:border-gray-700">
-     {
-        EXPERIENCIA.map(experiencia =>(
-            <li class="mb-10 ms-4">
-                <ExperienciaItem {...experiencia}/>
-            </li>
-        ))
-     }                 
+<ol class="timeline">
+  {EXPERIENCIA.map((experiencia) => (
+    <li>
+      <ExperienciaItem {...experiencia} />
+    </li>
+  ))}
 </ol>
-

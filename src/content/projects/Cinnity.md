@@ -1,7 +1,7 @@
 ---
 title: Cinnity
-order: 3
-description: Cinnity es una aplicacion escritorio para la cartelera y entradas de los cines.
+order: 5
+description: Cinnity es una aplicación escritorio para la cartelera y entradas de los cines.
 authors: 
 - Alberto Aracil Millan
 - Laia Clemente Crespo

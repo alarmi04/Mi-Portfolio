@@ -1,7 +1,7 @@
 ---
 title: MovieHub
-order: 1
-description: MovieHub es una aplicacion movil dedicada a los fanaticos del cine.
+order: 3
+description: MovieHub es una aplicación móvil dedicada a los fanáticos del cine.
 authors: 
 - Alberto Aracil Millan
 img: MovieHub.jpeg

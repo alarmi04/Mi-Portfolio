@@ -11,6 +11,13 @@ import CSSLogo from "../../public/icons/CSSLogo.astro";
 import PythonLogo from "../../public/icons/PythonLogo.astro";
 import TailwindCSSLogo from "../../public/icons/TailwindCSSLogo.astro";
 import CSsharpLogo from "../../public/icons/CsharpLogo.astro";
+import N8nLogo from "../../public/icons/N8nLogo.astro";
+import ClaudeLogo from "../../public/icons/ClaudeLogo.astro";
+import McpLogo from "../../public/icons/McpLogo.astro";
+import SkillsLogo from "../../public/icons/SkillsLogo.astro";
+import SqlLogo from "../../public/icons/SqlLogo.astro";
+import GitLabLogo from "../../public/icons/GitLabLogo.astro";
+import TeamCityLogo from "../../public/icons/TeamCityLogo.astro";
 
 const skills = [
   { name: "React", icon: ReactLogo },
@@ -18,23 +25,42 @@ const skills = [
   { name: "Java", icon: JavaLogo },
   { name: "Spring", icon: SpringLogo },
   { name: "Git", icon: GitLogo },
+  { name: "GitLab", icon: GitLabLogo },
+  { name: "TeamCity", icon: TeamCityLogo },
   { name: "Expo", icon: ExpoLogo },
   { name: "HTML5", icon: Html5Logo },
   { name: "MySQL", icon: MySQLLogo },
+  { name: "SQL", icon: SqlLogo },
   { name: "CSS", icon: CSSLogo },
   { name: "TailwindCSS", icon: TailwindCSSLogo },
   { name: "Python", icon: PythonLogo },
   { name: "C#", icon: CSsharpLogo },
 ];
+
+const iaSkills = [
+  { name: "Claude", icon: ClaudeLogo },
+  { name: "n8n", icon: N8nLogo },
+  { name: "MCP", icon: McpLogo },
+  { name: "Skills", icon: SkillsLogo },
+];
 ---
 
-<div class="flex flex-wrap gap-10 w-5/6 mx-auto">
-  {skills.map((skill) => (
-    <div
-      class="w-20 h-20 align-center justify-center flex items-center bg-[#1E293B] rounded-full hover:bg-[#6633ee] hover:scale-110 transition duration-300 cursor-pointer"
-      title={skill.name}
-    >
-      <skill.icon class="size-12" />
-    </div>
+<h3 class="column-title">Inteligencia Artificial</h3>
+<ul class="skills">
+  {iaSkills.map((skill) => (
+    <li>
+      <skill.icon class={`logo-${skill.name.toLowerCase()}`} aria-hidden="true" />
+      <span>{skill.name}</span>
+    </li>
   ))}
-</div>
+</ul>
+
+<h3 class="column-title column-title-next">Habilidades</h3>
+<ul class="skills">
+  {skills.map((skill) => (
+    <li>
+      <skill.icon class={`logo-${skill.name.toLowerCase()}`} aria-hidden="true" />
+      <span>{skill.name}</span>
+    </li>
+  ))}
+</ul>

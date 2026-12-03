@@ -1,7 +1,7 @@
 ---
 title: VotApp
-order: 2
-description: VotApp es una aplicacion movil de ambito universitario (En especial, Florida Universitaria) creada para realizar valoraciones sobre los proyectos expuestos en Florida Expo.
+order: 4
+description: VotApp es una aplicación móvil de ámbito universitario (en especial, Florida Universitaria) creada para realizar valoraciones sobre los proyectos expuestos en Florida Expo.
 authors:
 - Alberto Aracil Millan
 - Laia Clemente Crespo
