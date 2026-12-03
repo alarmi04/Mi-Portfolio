@@ -1,0 +1,27 @@
+<dialog id="cv-dialog" class="cv" aria-labelledby="cv-title">
+  <div class="cv-bar">
+    <h2 id="cv-title">Mi CV</h2>
+    <a class="btn btn-primary" href="/files/CV_Alberto_Aracil_Millan.pdf" download>Descargar</a>
+    <button class="btn" type="button" data-cv="close">Cerrar</button>
+  </div>
+
+  <div class="cv-stage" tabindex="0" aria-label="Vista previa del CV. Arrastra o usa las flechas para girarlo.">
+    <p class="cv-status" role="status">Cargando el CV…</p>
+    <div class="cv-sheet" hidden>
+      <div class="cv-face"><canvas role="img"></canvas></div>
+      <div class="cv-face cv-back"><canvas role="img"></canvas></div>
+    </div>
+  </div>
+
+  <div class="cv-bar cv-controls">
+    <button class="btn" type="button" data-cv="prev">Anterior</button>
+    <span class="cv-count" aria-live="polite"></span>
+    <button class="btn" type="button" data-cv="next">Siguiente</button>
+    <button class="btn" type="button" data-cv="turn">Girar</button>
+    <button class="btn" type="button" data-cv="zoom" aria-pressed="false">Ampliar</button>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/cv-viewer";
+</script>

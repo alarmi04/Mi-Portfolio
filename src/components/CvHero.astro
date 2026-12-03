@@ -1,0 +1,46 @@
+<div class="cv-hero">
+  <div class="cv-hero-stage" tabindex="0" role="group" aria-label="Mi CV en 3D. Arrastra o usa las flechas para girarlo; Enter para verlo en grande.">
+    <div class="cv-sheet">
+      <div class="cv-face"><canvas role="img"></canvas></div>
+      <div class="cv-face cv-back"><canvas role="img"></canvas></div>
+    </div>
+  </div>
+  <div class="cv-hero-actions">
+    <button class="btn" type="button" data-cv-flip>Girar</button>
+    <button class="btn" type="button" data-cv-open aria-haspopup="dialog">Ver en grande</button>
+  </div>
+</div>
+
+<script>
+  import { createCvModel, loadCv } from "../scripts/cv-model";
+
+  const root = document.querySelector<HTMLElement>(".cv-hero")!;
+  const stage = root.querySelector<HTMLElement>(".cv-hero-stage")!;
+  const open = root.querySelector<HTMLButtonElement>("[data-cv-open]")!;
+  const model = createCvModel({
+    stage,
+    sheet: root.querySelector<HTMLElement>(".cv-sheet")!,
+    onTap: () => open.click(),
+  });
+  root.querySelector("[data-cv-flip]")!.addEventListener("click", () => model.flip());
+
+  // Solo se carga el PDF en pantallas donde hay sitio para mostrarlo.
+  const wide = window.matchMedia("(min-width: 1200px) and (min-height: 600px)");
+  async function start() {
+    if (!wide.matches) return;
+    try {
+      const pdf = await loadCv();
+      await model.show(pdf, model.page, stage.clientWidth * window.devicePixelRatio);
+      root.classList.add("ready");
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  // Al redimensionar o cambiar el zoom se vuelve a dibujar a la nueva medida.
+  let resizing = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizing);
+    resizing = window.setTimeout(start, 200);
+  });
+  start();
+</script>

@@ -1,5 +1,6 @@
 ---
 import Header from "../components/Header.astro";
+import CvViewer from "../components/CvViewer.astro";
 import Footer from "../components/Footer.astro";
 import "@fontsource-variable/onest";
 import "../styles/global.css";
@@ -25,5 +26,6 @@ const { title } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <CvViewer />
   </body>
 </html>

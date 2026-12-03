@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 const projects = (await getCollection("projects")).sort(
   (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)
 );
+import CvHero from "../components/CvHero.astro";
 import Experiencia from "../components/Experiencia.astro";
 import LinkeInLogo from "../../public/icons/LinkeInLogo.astro";
 import GitHubLogo from "../../public/icons/GitHubLogo.astro";
@@ -42,6 +43,7 @@ const marquee = ["React Native", "Java", "Spring Boot", "MongoDB", "MySQL", "Pyt
       <div class="hero-grid"></div>
       <div class="hero-glow"></div>
     </div>
+    <CvHero />
     <div class="wrap hero-content">
       <h1>
         <span class="hero-hello">Hola, soy</span>

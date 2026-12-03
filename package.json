@@ -17,6 +17,7 @@
     "astro": "^5.7.12",
     "gsap": "^3.13.0",
     "locomotive-scroll": "^4.1.4",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwindcss-intersect": "^2.2.0"
